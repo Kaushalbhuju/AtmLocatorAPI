@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # ATM Finder
 
 ATM Finder is a Django application for browsing ATM locations, checking reported service and cash availability, and finding nearby machines on a map. ATM records can be managed through Django Admin or retrieved through a small JSON API.
@@ -106,3 +107,6 @@ locator/           ATM model, views, admin, templates, and static assets
 manage.py          Django management command entry point
 requirements.txt   Python dependencies
 ```
+=======
+# AtmLocatorAPI
+>>>>>>> 1973571881b8deab297e368fce4b73b6822134df
