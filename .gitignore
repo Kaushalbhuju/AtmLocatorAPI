@@ -31,3 +31,10 @@ README.md
 /README.md
 
 
+# Ignore all Markdown files
+*.md
+# Ignore README.md specifically in root
+/README.md
+# Ignore temporary files
+*.tmp
+*.log
