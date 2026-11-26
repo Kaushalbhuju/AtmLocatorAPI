@@ -1,0 +1,89 @@
+{% extends 'locator/base.html' %}
+{% load static %}
+{% block title %}Find an ATM{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">CASH, CLOSER</p>
+  <h1>Find an ATM that works for you.</h1>
+  <p class="hero-copy">Search nearby machines and check cash and service status before you go.</p>
+</section>
+
+<section class="search-panel" aria-label="Search ATMs">
+  <form method="get" action="{% url 'atm_list' %}" id="atm-search-form">
+    <div class="search-fields">
+      <label class="search-input-wrap">
+        <span class="sr-only">Bank or location</span>
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input type="search" name="q" value="{{ query }}" placeholder="Bank or location" autocomplete="off">
+      </label>
+      <label class="filter-select">
+        <span class="sr-only">Filter by status</span>
+        <select name="status">
+          <option value="all"{% if status == 'all' %} selected{% endif %}>All ATMs</option>
+          <option value="available"{% if status == 'available' %} selected{% endif %}>Working with cash</option>
+          <option value="no_cash"{% if status == 'no_cash' %} selected{% endif %}>No cash</option>
+          <option value="out_of_service"{% if status == 'out_of_service' %} selected{% endif %}>Out of service</option>
+        </select>
+      </label>
+      <input type="hidden" name="lat" value="{{ latitude|default_if_none:'' }}">
+      <input type="hidden" name="lng" value="{{ longitude|default_if_none:'' }}">
+      <button class="button button-primary" type="submit">Search</button>
+      <button class="button button-secondary" type="button" id="use-location">◎ <span>Near me</span></button>
+    </div>
+    <p class="form-message" id="location-message" aria-live="polite">{% if has_user_location %}Sorted by distance from your location.{% endif %}</p>
+  </form>
+</section>
+
+<section class="results-heading">
+  <div>
+    <p class="eyebrow eyebrow-muted">ATM DIRECTORY</p>
+    <h2>{% if query %}Results for “{{ query }}”{% else %}ATMs{% endif %}</h2>
+  </div>
+  <span class="result-count">{{ atms|length }} found</span>
+</section>
+
+<section class="results-layout" aria-label="ATM results and map">
+  <div class="atm-list">
+    {% for atm in atms %}
+      <article class="atm-card">
+        <div class="card-topline">
+          <span class="bank-monogram" aria-hidden="true">{{ atm.bank_name|slice:":1"|upper }}</span>
+          <div class="atm-title">
+            <h3>{{ atm.bank_name }}</h3>
+            <p>{{ atm.location }}</p>
+          </div>
+          {% if atm.is_functional and atm.has_cash %}
+            <span class="status status-ready"><span></span>Ready</span>
+          {% elif not atm.is_functional %}
+            <span class="status status-closed"><span></span>Unavailable</span>
+          {% else %}
+            <span class="status status-empty"><span></span>No cash</span>
+          {% endif %}
+        </div>
+        <div class="card-bottomline">
+          <span class="atm-coordinates">{{ atm.latitude|floatformat:4 }}, {{ atm.longitude|floatformat:4 }}</span>
+          {% if has_user_location %}<span class="distance">{{ atm.distance_km|floatformat:1 }} km away</span>{% endif %}
+          <a class="text-link" href="{% url 'atm_detail' atm.id %}">Details <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+    {% empty %}
+      <div class="empty-state">
+        <span class="empty-icon" aria-hidden="true">⌖</span>
+        <h3>No ATMs found</h3>
+        {% if query or status != 'all' %}
+          <p>Try another bank or location, or change the status filter.</p>
+          <a class="text-link" href="{% url 'atm_list' %}">Clear filters →</a>
+        {% else %}
+          <p>There are no ATM locations in the directory yet.</p>
+          <a class="text-link" href="{% url 'admin:locator_atm_add' %}">Add the first ATM →</a>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+  <aside class="map-panel" aria-label="Map of ATMs">
+    <div id="atm-map" class="atm-map" role="application" aria-label="Map showing ATM locations" data-user-lat="{{ latitude|default_if_none:'' }}" data-user-lng="{{ longitude|default_if_none:'' }}"></div>
+    <p class="map-caption">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a></p>
+  </aside>
+</section>
+{{ map_atms|json_script:"atm-data" }}
+{% endblock %}

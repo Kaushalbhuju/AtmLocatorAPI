@@ -1,0 +1,32 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d2520">
+  <title>{% block title %}ATM Finder{% endblock %} · ATM Finder</title>
+  <link rel="stylesheet" href="{% static 'locator/app.css' %}">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
+  <script src="{% static 'locator/app.js' %}" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="{% url 'atm_list' %}" aria-label="ATM Finder home">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span>ATM Finder</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="{% url 'atm_list' %}">Find an ATM</a>
+        <a href="{% url 'admin:index' %}">Manage ATMs</a>
+      </nav>
+    </div>
+  </header>
+  <main class="page-shell">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">ATM information is provided for convenience. Check with your bank before travelling.</footer>
+</body>
+</html>
