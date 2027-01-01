@@ -32,3 +32,8 @@ class ReadOnlyEndpointTests(TestCase):
                 kwargs = {"atm_id": self.atm.id} if name.endswith("detail") else {}
                 response = self.client.post(reverse(name, kwargs=kwargs))
                 self.assertEqual(response.status_code, 405)
+
+    def test_atm_list_has_mobile_map_toggle(self) -> None:
+        response = self.client.get(reverse("atm_list"))
+        self.assertContains(response, 'id="toggle-map"')
+        self.assertContains(response, 'aria-controls="map-panel"')

@@ -40,6 +40,7 @@
     <h2>{% if query %}Results for “{{ query }}”{% else %}ATMs{% endif %}</h2>
   </div>
   <span class="result-count">{{ atms|length }} found</span>
+  <button class="button button-secondary mobile-map-toggle" type="button" id="toggle-map" aria-controls="map-panel" aria-expanded="false">Show map</button>
 </section>
 
 <section class="results-layout" aria-label="ATM results and map">
@@ -80,7 +81,7 @@
       </div>
     {% endfor %}
   </div>
-  <aside class="map-panel" aria-label="Map of ATMs">
+  <aside class="map-panel is-collapsed" id="map-panel" aria-label="Map of ATMs">
     <div id="atm-map" class="atm-map" role="application" aria-label="Map showing ATM locations" data-user-lat="{{ latitude|default_if_none:'' }}" data-user-lng="{{ longitude|default_if_none:'' }}"></div>
     <p class="map-caption">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a></p>
   </aside>

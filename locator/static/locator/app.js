@@ -19,8 +19,11 @@
   const setupMap = () => {
     const mapElement = document.getElementById('atm-map');
     if (!mapElement) return;
+    if (!mapElement.getClientRects().length) return;
+    if (mapElement.dataset.initialized === 'true') return;
     if (!window.L) {
       showMapMessage(mapElement, 'The map could not load. The ATM list is still available.');
+      mapElement.dataset.initialized = 'true';
       return;
     }
 
@@ -30,10 +33,12 @@
     );
     if (!atms.length) {
       showMapMessage(mapElement, 'No matching ATM locations to show on the map.');
+      mapElement.dataset.initialized = 'true';
       return;
     }
 
     const map = window.L.map(mapElement, { scrollWheelZoom: false });
+    mapElement.dataset.initialized = 'true';
     window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
       referrerPolicy: 'strict-origin-when-cross-origin',
@@ -86,6 +91,28 @@
     map.fitBounds(window.L.featureGroup(markers).getBounds().pad(0.15), { maxZoom: 14 });
   };
 
+  const setupMobileMapToggle = () => {
+    const button = document.getElementById('toggle-map');
+    const mapPanel = document.getElementById('map-panel');
+    if (!button || !mapPanel) return;
+
+    const mobileViewport = window.matchMedia('(max-width: 760px)');
+    const setExpanded = (expanded) => {
+      mapPanel.classList.toggle('is-collapsed', !expanded);
+      button.setAttribute('aria-expanded', String(expanded));
+      button.textContent = expanded ? 'Hide map' : 'Show map';
+      if (expanded) setupMap();
+    };
+
+    setExpanded(!mobileViewport.matches);
+    mobileViewport.addEventListener('change', (event) => {
+      setExpanded(!event.matches);
+    });
+    button.addEventListener('click', () => {
+      setExpanded(button.getAttribute('aria-expanded') !== 'true');
+    });
+  };
+
   const setupGeolocation = () => {
     const button = document.getElementById('use-location');
     const form = document.getElementById('atm-search-form');
@@ -116,6 +143,7 @@
   };
 
   document.addEventListener('DOMContentLoaded', () => {
+    setupMobileMapToggle();
     setupMap();
     setupGeolocation();
   });

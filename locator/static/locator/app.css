@@ -64,6 +64,7 @@ input, select, button { font: inherit; }
 .eyebrow-muted { margin-bottom: 6px; color: #7d8b84; }
 .results-heading h2 { margin: 0; font-size: 22px; letter-spacing: -.04em; }
 .result-count { padding: 6px 10px; border-radius: 30px; color: #54665d; background: #eaf0ec; font-size: 11px; font-weight: 600; }
+.mobile-map-toggle { display: none; }
 .results-layout { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); align-items: start; gap: 18px; }
 .atm-list { display: grid; gap: 11px; }
 .atm-card { padding: 16px 17px 13px; border: 1px solid var(--line); border-radius: 12px; background: #fff; transition: border-color .15s ease, box-shadow .15s ease; }
@@ -116,7 +117,9 @@ input, select, button { font: inherit; }
   .header-inner, .page-shell { width: min(100% - 32px, 600px); }
   .page-shell { padding-top: 38px; }
   .results-layout { grid-template-columns: 1fr; }
-  .map-panel { position: static; grid-row: 1; }
+  .map-panel { position: static; }
+  .map-panel.is-collapsed { display: none; }
+  .mobile-map-toggle { display: inline-flex; }
   .atm-map { height: 340px; min-height: 300px; }
   .results-heading { margin-top: 31px; }
 }
@@ -128,6 +131,8 @@ input, select, button { font: inherit; }
   .search-input-wrap { grid-column: 1 / -1; }
   .filter-select { width: 100%; }
   .button { padding: 0 12px; }
+  .results-heading { flex-wrap: wrap; align-items: center; }
+  .results-heading .mobile-map-toggle { margin-left: auto; }
   .card-topline { flex-wrap: wrap; }
   .atm-title { min-width: calc(100% - 65px); }
   .status { margin-left: 50px; }
