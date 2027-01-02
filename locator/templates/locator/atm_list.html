@@ -3,18 +3,40 @@
 {% block title %}Find an ATM{% endblock %}
 {% block content %}
 <section class="hero">
-  <p class="eyebrow">CASH, CLOSER</p>
-  <h1>Find an ATM that works for you.</h1>
-  <p class="hero-copy">Search nearby machines and check cash and service status before you go.</p>
+  <div class="hero-content">
+    <p class="eyebrow"><span class="eyebrow-dot"></span> YOUR NEIGHBORHOOD, AT A GLANCE</p>
+    <h1>Cash when<br>you need it.</h1>
+    <p class="hero-copy">Find a nearby ATM, check its status, and get on your way with confidence.</p>
+    <div class="hero-points">
+      <span><span class="point-check">✓</span> Real locations</span>
+      <span><span class="point-check">✓</span> Clear status</span>
+    </div>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <div class="hero-orbit hero-orbit-outer"></div>
+    <div class="hero-orbit hero-orbit-inner"></div>
+    <div class="hero-pin">
+      <svg viewBox="0 0 48 48" fill="none"><path d="M38 20.2c0 10.3-14 22.3-14 22.3S10 30.5 10 20.2a14 14 0 1 1 28 0Z" fill="currentColor" opacity=".16"/><path d="M35 20.2c0 8.1-11 17.6-11 17.6S13 28.3 13 20.2a11 11 0 1 1 22 0Z" stroke="currentColor" stroke-width="2.5"/><circle cx="24" cy="20" r="4" stroke="currentColor" stroke-width="2.5"/></svg>
+    </div>
+    <span class="hero-art-label hero-art-label-top">YOUR NEXT STOP</span>
+    <span class="hero-art-label hero-art-label-bottom">RIGHT AROUND THE CORNER</span>
+    <span class="hero-spark hero-spark-one"></span>
+    <span class="hero-spark hero-spark-two"></span>
+  </div>
 </section>
 
 <section class="search-panel" aria-label="Search ATMs">
+  <div class="search-intro">
+    <span class="search-intro-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </span>
+    <span><strong>Find your ATM</strong><small>Search by bank or location</small></span>
+  </div>
   <form method="get" action="{% url 'atm_list' %}" id="atm-search-form">
     <div class="search-fields">
       <label class="search-input-wrap">
         <span class="sr-only">Bank or location</span>
-        <span class="search-icon" aria-hidden="true">⌕</span>
-        <input type="search" name="q" value="{{ query }}" placeholder="Bank or location" autocomplete="off">
+        <input type="search" name="q" value="{{ query }}" placeholder="Try a bank name or address" autocomplete="off">
       </label>
       <label class="filter-select">
         <span class="sr-only">Filter by status</span>
@@ -27,19 +49,22 @@
       </label>
       <input type="hidden" name="lat" value="{{ latitude|default_if_none:'' }}">
       <input type="hidden" name="lng" value="{{ longitude|default_if_none:'' }}">
-      <button class="button button-primary" type="submit">Search</button>
-      <button class="button button-secondary" type="button" id="use-location">◎ <span>Near me</span></button>
+      <button class="button button-primary search-submit" type="submit">Search ATMs <span aria-hidden="true">→</span></button>
+      <button class="button button-secondary location-button" type="button" id="use-location">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="7" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2.3" stroke="currentColor" stroke-width="1.7"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <span>Near me</span>
+      </button>
     </div>
-    <p class="form-message" id="location-message" aria-live="polite">{% if has_user_location %}Sorted by distance from your location.{% endif %}</p>
+    <p class="form-message" id="location-message" aria-live="polite">{% if has_user_location %}Sorted by distance from your location.{% else %}Your location is only used to sort nearby ATMs.{% endif %}</p>
   </form>
 </section>
 
 <section class="results-heading">
   <div>
-    <p class="eyebrow eyebrow-muted">ATM DIRECTORY</p>
+    <p class="eyebrow eyebrow-muted">THE DIRECTORY</p>
     <h2>{% if query %}Results for “{{ query }}”{% else %}ATMs{% endif %}</h2>
   </div>
-  <span class="result-count">{{ atms|length }} found</span>
+  <span class="result-count"><span class="result-count-dot"></span>{{ atms|length }} {% if atms|length == 1 %}location{% else %}locations{% endif %}</span>
   <button class="button button-secondary mobile-map-toggle" type="button" id="toggle-map" aria-controls="map-panel" aria-expanded="false">Show map</button>
 </section>
 

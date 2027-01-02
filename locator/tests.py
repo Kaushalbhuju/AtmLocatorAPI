@@ -35,5 +35,7 @@ class ReadOnlyEndpointTests(TestCase):
 
     def test_atm_list_has_mobile_map_toggle(self) -> None:
         response = self.client.get(reverse("atm_list"))
+        self.assertContains(response, "Cash when")
+        self.assertContains(response, "Find your ATM")
         self.assertContains(response, 'id="toggle-map"')
         self.assertContains(response, 'aria-controls="map-panel"')
