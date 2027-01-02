@@ -3,6 +3,7 @@ import math
 from django.db.models import Q
 from django.http import HttpRequest, HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, render
+from django.views.decorators.http import require_safe
 
 from .models import ATM
 
@@ -92,6 +93,7 @@ def _atm_data(atm: ATM) -> dict[str, object]:
     return data
 
 
+@require_safe
 def atm_list(request: HttpRequest) -> HttpResponse:
     query, status, latitude, longitude, atms = _filtered_atms(request)
     map_atms = [
@@ -122,16 +124,19 @@ def atm_list(request: HttpRequest) -> HttpResponse:
     )
 
 
+@require_safe
 def atm_detail(request: HttpRequest, atm_id: int) -> HttpResponse:
     atm = get_object_or_404(ATM, id=atm_id)
     return render(request, "locator/atm_detail.html", {"atm": atm})
 
 
+@require_safe
 def atm_api_list(request: HttpRequest) -> JsonResponse:
     _, _, _, _, atms = _filtered_atms(request)
     return JsonResponse({"count": len(atms), "results": [_atm_data(atm) for atm in atms]})
 
 
+@require_safe
 def atm_api_detail(request: HttpRequest, atm_id: int) -> JsonResponse:
     try:
         atm = ATM.objects.get(id=atm_id)

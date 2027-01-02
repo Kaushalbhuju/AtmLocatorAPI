@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0d2520">
+  <meta name="theme-color" content="#f6f8f6">
   <title>{% block title %}ATM Finder{% endblock %} · ATM Finder</title>
   <link rel="stylesheet" href="{% static 'locator/app.css' %}">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
@@ -15,18 +15,24 @@
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="{% url 'atm_list' %}" aria-label="ATM Finder home">
-        <span class="brand-mark" aria-hidden="true">A</span>
-        <span>ATM Finder</span>
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 9.2 12 5l8 4.2v1.6H4V9.2ZM6.5 12.5v5m3.7-5v5m3.6-5v5m3.7-5v5M4 20h16M5 10.8h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span>Near<span class="brand-accent">by</span></span>
       </a>
       <nav aria-label="Main navigation">
-        <a href="{% url 'atm_list' %}">Find an ATM</a>
-        <a href="{% url 'admin:index' %}">Manage ATMs</a>
+        <a class="nav-active" href="{% url 'atm_list' %}">Find an ATM</a>
+        <a class="nav-manage" href="{% url 'admin:index' %}">Manage ATMs <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </header>
   <main class="page-shell">
     {% block content %}{% endblock %}
   </main>
-  <footer class="site-footer">ATM information is provided for convenience. Check with your bank before travelling.</footer>
+  <footer class="site-footer">
+    <span class="footer-brand">Nearby</span>
+    <span>ATM availability can change. Please confirm with your bank before travelling.</span>
+    <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">Map data © OpenStreetMap</a>
+  </footer>
 </body>
 </html>
